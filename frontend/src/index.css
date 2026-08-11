@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  background-image: radial-gradient(circle, rgba(21, 42, 32, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+::selection {
+  background: #d9a441;
+  color: #152a20;
+}
+
+*:focus-visible {
+  outline: 2px solid #1f7a4d;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Ticket-stub card used for events: perforated edge + torn notch */
+.ticket-stub {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(21, 42, 32, 0.12);
+  border-radius: 14px;
+}
+
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #f4f6f1;
+  border: 1px solid rgba(21, 42, 32, 0.12);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket-stub::before { left: -10px; }
+.ticket-stub::after { right: -10px; }
+
+.ticket-perforation {
+  border-left: 2px dashed rgba(21, 42, 32, 0.18);
+}
+
+/* Pinned note used for announcements */
+.pin-note {
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(21, 42, 32, 0.1);
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(21, 42, 32, 0.08);
+}
+
+.pin-dot {
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8f7f, #e1584b 60%, #b3392f);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ID badge used for the student profile card */
+.id-badge {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(21, 42, 32, 0.1);
+}
+
+.id-badge::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 14px;
+  background: #d9a441;
+  border-radius: 4px 4px 0 0;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.id-badge-hole {
+  width: 34px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f4f6f1;
+  border: 1px solid rgba(21, 42, 32, 0.15);
+  margin: 0 auto 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(21,42,32,0.2); border-radius: 999px; }
